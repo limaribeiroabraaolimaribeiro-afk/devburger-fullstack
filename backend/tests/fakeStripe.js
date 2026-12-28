@@ -16,6 +16,15 @@ export function createFakeStripe(port = 12111) {
       response.writeHead(status, { 'Content-Type': 'application/json' });
       response.end(JSON.stringify(data));
     };
+    // Só para os testes de navegador: faz o papel do cliente digitando o cartão.
+    const outcome = request.url.match(/^\/test\/(pi_\w+?)\/(\w+)$/);
+    if (outcome) {
+      const intent = intents.get(outcome[1]);
+      const declined = outcome[2] === 'declined';
+      intent.status = declined ? 'requires_payment_method' : outcome[2];
+      intent.last_payment_error = declined ? { code: 'card_declined' } : null;
+      return reply(200, {});
+    }
     if (state.down || !request.headers.authorization?.includes('sk_test_')) {
       return reply(400, { error: { type: 'invalid_request_error' } });
     }

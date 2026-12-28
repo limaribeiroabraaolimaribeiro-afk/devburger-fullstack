@@ -1,0 +1,55 @@
+{
+  "name": "devburger-interface",
+  "version": "1.0.0",
+  "description": "Interface do DevBurger (projeto de estudo do DevClub)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint --fix . && prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "screenshots": "SCREENSHOTS=1 playwright test screens --trace off"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource/poppins": "^6.0.0",
+    "@fontsource/road-rage": "^6.0.1",
+    "@hookform/resolvers": "^7.0.36",
+    "@mui/material": "^9.6.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@stripe/react-stripe-js": "^8.0.1",
+    "@stripe/stripe-js": "^10.5.1",
+    "axios": "^1.23.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
+    "react-multi-carousel": "^2.8.6",
+    "react-router-dom": "^7.18.8",
+    "react-select": "^5.10.2",
+    "react-toastify": "^11.2.0",
+    "styled-components": "^6.7.0",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.63.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

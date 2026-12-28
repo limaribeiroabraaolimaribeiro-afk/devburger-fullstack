@@ -11,7 +11,7 @@ import { sequelize } from './index.js';
 const catalog = [
   {
     name: 'Hambúrgueres',
-    image: 'x-burger',
+    image: 'cat-hamburgueres',
     products: [
       { name: 'X-Burger', price: 2490, image: 'x-burger' },
       { name: 'X-Salada', price: 2790, image: 'x-salada', offer: true },
@@ -23,7 +23,7 @@ const catalog = [
   },
   {
     name: 'Entradas',
-    image: 'fries',
+    image: 'cat-entradas',
     products: [
       { name: 'Batata Frita', price: 1690, image: 'fries', offer: true },
       { name: 'Anéis de Cebola', price: 1890, image: 'rings' },
@@ -32,7 +32,7 @@ const catalog = [
   },
   {
     name: 'Bebidas',
-    image: 'cola',
+    image: 'cat-bebidas',
     products: [
       { name: 'Refrigerante', price: 790, image: 'cola' },
       { name: 'Suco de Laranja', price: 990, image: 'juice' },
@@ -41,7 +41,7 @@ const catalog = [
   },
   {
     name: 'Sobremesas',
-    image: 'sundae',
+    image: 'cat-sobremesas',
     products: [
       { name: 'Brownie', price: 1490, image: 'brownie' },
       { name: 'Sundae', price: 1590, image: 'sundae' },

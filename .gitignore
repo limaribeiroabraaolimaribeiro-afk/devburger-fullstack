@@ -10,3 +10,5 @@ coverage/
 .idea/
 backend/uploads/*
 !backend/uploads/.gitkeep
+test-results/
+playwright-report/
