@@ -3,7 +3,7 @@ import pattern from '../assets/pattern-light.webp';
 
 export const Patterned = styled.div`
   flex: 1;
-  background: #f4f4f4 url(${pattern}) top center / 560px repeat;
+  background: #f7f7f7 url(${pattern}) top center / 420px repeat;
 `;
 
 export const SectionTitle = styled.h2`

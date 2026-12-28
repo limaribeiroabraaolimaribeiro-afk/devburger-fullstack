@@ -1,8 +1,9 @@
-// Cores medidas nas capturas de referência; confirmar com o UI-KIT do Figma.
+// Cores medidas nos quadros das aulas; confirmar com o UI-KIT do Figma.
 export const theme = {
   colors: {
     purple: '#9758a6',
     purpleDark: '#6f357c',
+    footer: '#4f1f5c',
     green: '#4f8a17',
     lime: '#c5e04b',
     orange: '#b85c00',

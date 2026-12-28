@@ -34,7 +34,7 @@ export function Home() {
   return (
     <>
       <Banner $tall>
-        <h1>Bem-vindo(a)!</h1>
+        <h1>Bem-vindo!</h1>
       </Banner>
       <Patterned>
         <Fetched request={categories} empty="Nenhuma categoria cadastrada.">

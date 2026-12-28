@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import styled from 'styled-components';
-import background from '../assets/auth-dark.webp';
+import background from '../assets/auth-hero.webp';
 import logo from '../assets/logo.webp';
 import { Button } from '../components/Button.jsx';
 import { Empty } from '../components/Feedback.jsx';
@@ -123,6 +123,15 @@ const Items = styled.table`
   }
 `;
 
+const More = styled(Link)`
+  display: block;
+  width: fit-content;
+  margin: 16px 8px 0 auto;
+  color: ${({ theme }) => theme.colors.purpleDark};
+  font-weight: 500;
+  text-decoration: underline;
+`;
+
 const Quantity = styled.div`
   display: flex;
   align-items: center;
@@ -204,71 +213,74 @@ export function Cart() {
           </Empty>
         ) : (
           <Columns>
-            <Items>
-              <thead>
-                <tr>
-                  <th aria-label="Imagem" />
-                  <th>Itens</th>
-                  <th>Preço</th>
-                  <th>Quantidade</th>
-                  <th>Total</th>
-                  <th aria-label="Remover" />
-                </tr>
-              </thead>
-              <tbody>
-                {items.map(({ id, name, price, url, quantity }) => (
-                  <tr key={id}>
-                    <td>
-                      <img src={url} alt="" />
-                    </td>
-                    <td>{name}</td>
-                    <td>{formatCents(price)}</td>
-                    <td>
-                      <Quantity>
-                        <button
-                          type="button"
-                          aria-label={`Diminuir ${name}`}
-                          disabled={quantity === 1}
-                          onClick={() =>
-                            dispatch({ type: 'change', id, by: -1 })
-                          }
-                        >
-                          <MinusIcon weight="bold" />
-                        </button>
-                        <span
-                          aria-label={`Quantidade de ${name}`}
-                          role="status"
-                        >
-                          {quantity}
-                        </span>
-                        <button
-                          type="button"
-                          aria-label={`Aumentar ${name}`}
-                          disabled={quantity === MAX_QUANTITY}
-                          onClick={() =>
-                            dispatch({ type: 'change', id, by: 1 })
-                          }
-                        >
-                          <PlusIcon weight="bold" />
-                        </button>
-                      </Quantity>
-                    </td>
-                    <td>
-                      <strong>{formatCents(price * quantity)}</strong>
-                    </td>
-                    <td>
-                      <Remove
-                        type="button"
-                        aria-label={`Remover ${name}`}
-                        onClick={() => dispatch({ type: 'remove', id })}
-                      >
-                        <TrashIcon size={22} />
-                      </Remove>
-                    </td>
+            <div>
+              <Items>
+                <thead>
+                  <tr>
+                    <th aria-label="Imagem" />
+                    <th>Itens</th>
+                    <th>Preço</th>
+                    <th>Quantidade</th>
+                    <th>Total</th>
+                    <th aria-label="Remover" />
                   </tr>
-                ))}
-              </tbody>
-            </Items>
+                </thead>
+                <tbody>
+                  {items.map(({ id, name, price, url, quantity }) => (
+                    <tr key={id}>
+                      <td>
+                        <img src={url} alt="" />
+                      </td>
+                      <td>{name}</td>
+                      <td>{formatCents(price)}</td>
+                      <td>
+                        <Quantity>
+                          <button
+                            type="button"
+                            aria-label={`Diminuir ${name}`}
+                            disabled={quantity === 1}
+                            onClick={() =>
+                              dispatch({ type: 'change', id, by: -1 })
+                            }
+                          >
+                            <MinusIcon weight="bold" />
+                          </button>
+                          <span
+                            aria-label={`Quantidade de ${name}`}
+                            role="status"
+                          >
+                            {quantity}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label={`Aumentar ${name}`}
+                            disabled={quantity === MAX_QUANTITY}
+                            onClick={() =>
+                              dispatch({ type: 'change', id, by: 1 })
+                            }
+                          >
+                            <PlusIcon weight="bold" />
+                          </button>
+                        </Quantity>
+                      </td>
+                      <td>
+                        <strong>{formatCents(price * quantity)}</strong>
+                      </td>
+                      <td>
+                        <Remove
+                          type="button"
+                          aria-label={`Remover ${name}`}
+                          onClick={() => dispatch({ type: 'remove', id })}
+                        >
+                          <TrashIcon size={22} />
+                        </Remove>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Items>
+              <More to="/cardapio">&lt; Adicionar mais produtos</More>
+            </div>
             <Summary subtotal={subtotal} deliveryFee={fee.data?.deliveryFee}>
               <Button type="button" onClick={finish} disabled={submitting}>
                 {submitting ? 'Enviando...' : 'Finalizar pedido'}

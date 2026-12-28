@@ -5,8 +5,9 @@
 | Fonte | Situação |
 | --- | --- |
 | Dossiê de referências e índice das 110 aulas (43 de backend, 67 de frontend) | lidos por completo |
-| Figma oficial | **não verificado**: sem acesso durante o desenvolvimento |
-| Vídeos e miniaturas das aulas | **não verificados**: sem acesso; usada a descrição do dossiê |
+| Figma oficial | **não verificado**: exige login (erro 403). Só foi visto o trecho de CHECKOUT_PRODUTOS que aparece na aula 41 |
+| Cinco quadros das aulas React 10, 20, 24, 41 e 44 | vistos: login, cadastro, início, carrinho no Figma e carrinho na aplicação |
+| Vídeos completos | **não verificados**: exigem login no DevClub |
 | Capturas públicas de MVSDias/devburger-interface | vistas; é o projeto de outro aluno, então serve de indício, não de prova do design oficial |
 
 ## Telas
@@ -29,12 +30,22 @@ Todas estão implementadas e ligadas à API.
 
 As rotas `/cardapio` e `/carrinho` constam no dossiê; as demais foram escolhidas aqui.
 
+## Confirmado nos quadros das aulas
+
+- Autenticação em duas metades: concreto com o logo (60% da largura) e painel escuro com padrão.
+- Logo com colchetes roxos e o texto "dev Burguer"; padrão de `</>`, notebook e hambúrguer.
+- Road Rage nos títulos da autenticação, em "Bem-vindo!" e nos botões; Poppins no restante.
+- Carrinho: faixa de concreto com logo, título verde, tabela, resumo separado, taxa de R$ 5,00 e "Finalizar Pedido".
+- Link "Adicionar mais produtos" e rodapé roxo-escuro, vistos no Figma.
+
+No Figma o botão do carrinho diz "Continuar" e o cabeçalho, "Pedidos". Foi seguida a versão final da aula 44 no botão e o ícone de carrinho no cabeçalho.
+
 ## Falta conferir no Figma
 
 - [ ] Logotipo, foto do banner, padrão de fundo e fotos dos produtos. **Os atuais são ilustrações provisórias** em `frontend/src/assets` e `backend/src/database/seed-images`; para trocar, mantenha os nomes dos arquivos.
-- [ ] Cores exatas (`frontend/src/styles/theme.js`). O roxo `#9758a6` e os cinzas foram medidos nas capturas; verde, laranja e vermelho foram escurecidos para dar contraste de leitura.
+- [ ] Cores exatas (`frontend/src/styles/theme.js`). O roxo `#9758a6` veio das capturas públicas; nos vídeos ele aparece como `#8b4c9b`, possivelmente pela compressão; verde, laranja e vermelho foram escurecidos para dar contraste de leitura.
 - [ ] Tamanhos, espaçamentos e raios.
-- [ ] Onde exatamente cada fonte (Road Rage e Poppins) é usada.
+- [ ] Fontes das telas que não aparecem nos quadros.
 - [ ] Desenho de CHECKOUT_FINALIZAR e CHECKOUT_AGRADECER, e das versões para celular.
 - [ ] Banco relacional da aula 13 do Node I. Foi usado o PostgreSQL, opção sugerida no enunciado.
 

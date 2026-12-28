@@ -27,9 +27,7 @@ test('cliente comum e visitante não entram no painel', async ({
   const customer = await createCustomer(request);
   await login(page, customer);
   await page.goto('/admin/pedidos');
-  await expect(
-    page.getByRole('heading', { name: 'Bem-vindo(a)!' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bem-vindo!' })).toBeVisible();
 
   // Mesmo adulterando o navegador, a API recusa.
   await page.evaluate(() => {

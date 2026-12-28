@@ -19,7 +19,7 @@ const Page = styled.div`
 const Footer = styled.footer`
   padding: 16px;
   color: ${({ theme }) => theme.colors.white};
-  background: ${({ theme }) => theme.colors.purple};
+  background: ${({ theme }) => theme.colors.footer};
   text-align: center;
   font-size: 14px;
 `;
