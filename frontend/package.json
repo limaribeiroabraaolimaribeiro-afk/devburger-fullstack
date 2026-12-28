@@ -15,7 +15,8 @@
     "lint:fix": "eslint --fix . && prettier --write .",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
-    "screenshots": "SCREENSHOTS=1 playwright test screens --trace off"
+    "screenshots": "SCREENSHOTS=1 playwright test screens --trace off",
+    "smoke": "playwright test -c playwright.smoke.config.js --trace off"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

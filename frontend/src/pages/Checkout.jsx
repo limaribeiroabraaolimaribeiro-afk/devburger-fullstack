@@ -93,7 +93,13 @@ function PaymentForm({ orderId, total }) {
       // nem a nossa API têm acesso a ele.
       const { error } = await stripe.confirmPayment({
         elements,
-        confirmParams: { return_url: window.location.origin + returnPath },
+        confirmParams: {
+          // O router já soma o caminho base; a URL dada ao Stripe precisa somar também.
+          return_url: new URL(
+            import.meta.env.BASE_URL + returnPath.slice(1),
+            window.location.origin,
+          ).href,
+        },
         redirect: 'if_required',
       });
       if (!error) return navigate(returnPath, { replace: true });

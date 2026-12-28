@@ -28,7 +28,12 @@ export default async function setup() {
     names.map(async (name, index) => {
       const cli = (command) =>
         run('npx', ['sequelize-cli', command], {
-          env: { ...process.env, POSTGRES_DB: name },
+          env: {
+            ...process.env,
+            POSTGRES_DB: name,
+            DATABASE_URL: '',
+            DATABASE_SSL: '',
+          },
         });
       await cli('db:migrate');
       // Em um dos bancos, exercita também a reversão das migrations.

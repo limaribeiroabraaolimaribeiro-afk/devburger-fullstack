@@ -1,0 +1,35 @@
+# Hospedagem da API no Render (New > Blueprint). Os valores "sync: false" são
+# pedidos na tela e nunca ficam no repositório.
+services:
+  - type: web
+    name: devburger-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    # sequelize-cli (migrations) é dependência de desenvolvimento.
+    buildCommand: npm ci --include=dev
+    startCommand: npm run migrate && npm run seed && npm start
+    healthCheckPath: /categories
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: 1
+      - key: DATABASE_SSL
+        value: 'true'
+      - key: DATABASE_URL
+        sync: false
+      - key: MONGO_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://limaribeiroabraaolimaribeiro-afk.github.io
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false

@@ -2,7 +2,8 @@ import axios from 'axios';
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3001',
-  timeout: 20000,
+  // Hospedagem gratuita "dorme" sem uso e leva cerca de 1 minuto para acordar.
+  timeout: 70000,
 });
 
 export function setToken(token) {

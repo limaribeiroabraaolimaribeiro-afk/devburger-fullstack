@@ -35,6 +35,8 @@ Object.assign(process.env, {
   CORS_ORIGINS: 'http://localhost:5174',
   JWT_SECRET: 'segredo-usado-somente-nos-testes-0123456789',
   POSTGRES_DB: DB,
+  DATABASE_URL: '',
+  DATABASE_SSL: '',
   MONGO_URL: `mongodb://localhost:${process.env.MONGO_PORT || 27017}/${DB}`,
   DELIVERY_FEE: '500',
   STRIPE_SECRET_KEY: 'sk_test_ficticia',

@@ -8,7 +8,9 @@ import { env } from '../config/env.js';
 
 const models = { User, Category, Product };
 
-export const sequelize = new Sequelize(databaseConfig);
+export const sequelize = process.env.DATABASE_URL
+  ? new Sequelize(process.env.DATABASE_URL, databaseConfig)
+  : new Sequelize(databaseConfig);
 
 for (const model of Object.values(models)) model.init(sequelize);
 for (const model of Object.values(models)) model.associate?.(models);

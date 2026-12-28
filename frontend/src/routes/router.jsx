@@ -33,44 +33,47 @@ const EditProduct = named(
   'EditProduct',
 );
 
-export const router = createBrowserRouter([
-  {
-    errorElement: <Crash />,
-    children: [
-      { path: '/login', element: <Login /> },
-      { path: '/cadastro', element: <Register /> },
-      {
-        element: <ClientLayout />,
-        children: [
-          { path: '/', element: <Home /> },
-          { path: '/cardapio', element: <Menu /> },
-          { path: '/carrinho', element: <Cart /> },
-          {
-            element: <RequireUser />,
-            children: [
-              { path: '/checkout', element: <Checkout /> },
-              { path: '/pagamento/retorno', element: <PaymentReturn /> },
-            ],
-          },
-          { path: '*', element: <NotFound /> },
-        ],
-      },
-      {
-        path: '/admin',
-        element: <RequireAdmin />,
-        children: [
-          {
-            element: <AdminLayout />,
-            children: [
-              { index: true, element: <Navigate to="pedidos" replace /> },
-              { path: 'pedidos', element: <Orders /> },
-              { path: 'produtos', element: <Products /> },
-              { path: 'produtos/novo', element: <NewProduct /> },
-              { path: 'produtos/:id/editar', element: <EditProduct /> },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-]);
+export const router = createBrowserRouter(
+  [
+    {
+      errorElement: <Crash />,
+      children: [
+        { path: '/login', element: <Login /> },
+        { path: '/cadastro', element: <Register /> },
+        {
+          element: <ClientLayout />,
+          children: [
+            { path: '/', element: <Home /> },
+            { path: '/cardapio', element: <Menu /> },
+            { path: '/carrinho', element: <Cart /> },
+            {
+              element: <RequireUser />,
+              children: [
+                { path: '/checkout', element: <Checkout /> },
+                { path: '/pagamento/retorno', element: <PaymentReturn /> },
+              ],
+            },
+            { path: '*', element: <NotFound /> },
+          ],
+        },
+        {
+          path: '/admin',
+          element: <RequireAdmin />,
+          children: [
+            {
+              element: <AdminLayout />,
+              children: [
+                { index: true, element: <Navigate to="pedidos" replace /> },
+                { path: 'pedidos', element: <Orders /> },
+                { path: 'produtos', element: <Products /> },
+                { path: 'produtos/novo', element: <NewProduct /> },
+                { path: 'produtos/:id/editar', element: <EditProduct /> },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+);

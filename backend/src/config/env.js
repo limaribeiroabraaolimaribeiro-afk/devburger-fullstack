@@ -8,7 +8,13 @@ const schema = yup.object({
     .oneOf(['development', 'test', 'production'])
     .default('development'),
   PORT: yup.number().integer().default(3001),
-  APP_URL: yup.string().default('http://localhost:3001'),
+  // No Render, a URL pública chega em RENDER_EXTERNAL_URL.
+  APP_URL: yup
+    .string()
+    .default(process.env.RENDER_EXTERNAL_URL || 'http://localhost:3001'),
+  // Quantos proxies há na frente da API (1 no Render). Sem isso, o limite de
+  // tentativas de login contaria todos os visitantes como um só.
+  TRUST_PROXY: yup.number().integer().min(0).default(0),
   CORS_ORIGINS: yup.string().default('http://localhost:5173'),
   JWT_SECRET: yup
     .string()

@@ -64,6 +64,11 @@ Opcional: `stripe listen --forward-to localhost:3001/webhooks/stripe` mostra o `
 
 Sem chaves, tudo funciona exceto finalizar o pedido.
 
+## Publicação
+
+Frontend no GitHub Pages e API no Render, com PostgreSQL e MongoDB externos.
+Passo a passo em [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Testes
 
 ```bash

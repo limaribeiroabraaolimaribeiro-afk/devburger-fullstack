@@ -16,6 +16,8 @@ Object.assign(process.env, {
   NODE_ENV: 'test',
   JWT_SECRET: 'segredo-usado-somente-nos-testes-0123456789',
   POSTGRES_DB: TEST_DB,
+  DATABASE_URL: '',
+  DATABASE_SSL: '',
   MONGO_URL: `mongodb://localhost:${mongoPort}/${TEST_DB}`,
   APP_URL: 'http://localhost:3001',
   CORS_ORIGINS: 'http://localhost:5173',
