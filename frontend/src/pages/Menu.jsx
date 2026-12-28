@@ -5,6 +5,7 @@ import { Empty, Fetched } from '../components/Feedback.jsx';
 import { ProductCard } from '../components/ProductCard.jsx';
 import { Patterned } from '../components/Section.jsx';
 import { useFetch } from '../services/useFetch.js';
+import { orderCategories } from '../utils/categories.js';
 
 const Filters = styled.nav`
   display: flex;
@@ -66,7 +67,7 @@ export function Menu() {
           <Link to="/cardapio" aria-current={current(null)} preventScrollReset>
             Todas
           </Link>
-          {categories.data?.map(({ id, name }) => (
+          {orderCategories(categories.data ?? []).map(({ id, name }) => (
             <Link
               key={id}
               to={`/cardapio?categoria=${id}`}

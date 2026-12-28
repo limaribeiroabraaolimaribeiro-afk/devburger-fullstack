@@ -21,6 +21,7 @@ export const Banner = styled.section`
     font-size: clamp(48px, 7vw, 88px);
     font-weight: 400;
     line-height: 0.95;
+    text-transform: ({$tall}) => ($tall ? 'none': 'uppercase');
   }
 
   p {

@@ -56,6 +56,7 @@ export function Login() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <Field
           label="E-mail"
+          placeholder="Digite seu e-mail"
           type="email"
           autoComplete="email"
           error={errors.email}
@@ -63,6 +64,7 @@ export function Login() {
         />
         <Field
           label="Senha"
+          placeholder="Digite sua senha"
           type="password"
           autoComplete="current-password"
           error={errors.password}

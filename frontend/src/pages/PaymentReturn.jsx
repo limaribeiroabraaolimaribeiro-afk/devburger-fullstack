@@ -9,6 +9,14 @@ import { api, errorMessage } from '../services/api.js';
 import { formatCents } from '../utils/money.js';
 import { consumeOrder } from '../utils/pendingOrder.js';
 
+const Page = styled.div`
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: 70dvh;
+  background: #fff;
+`;
+
 const Card = styled.section`
   display: flex;
   flex-direction: column;
@@ -118,31 +126,33 @@ export function PaymentReturn() {
   const view = VIEWS[status] ?? VIEWS.failed;
 
   return (
-    <Card role="status">
-      {view.icon}
-      <h1>{view.title}</h1>
-      <p>{view.text}</p>
-      <dl>
-        <dt>Pedido</dt>
-        <dd>{order.id}</dd>
-        <dt>Pagamento</dt>
-        <dd>{view.label}</dd>
-        <dt>Total</dt>
-        <dd>{formatCents(order.total)}</dd>
-      </dl>
-      {processing && (
-        <Button type="button" onClick={verify}>
-          Verificar novamente
+    <Page>
+      <Card role="status">
+        {view.icon}
+        <h1>{view.title}</h1>
+        <p>{view.text}</p>
+        <dl>
+          <dt>Pedido</dt>
+          <dd>{order.id}</dd>
+          <dt>Pagamento</dt>
+          <dd>{view.label}</dd>
+          <dt>Total</dt>
+          <dd>{formatCents(order.total)}</dd>
+        </dl>
+        {processing && (
+          <Button type="button" onClick={verify}>
+            Verificar novamente
+          </Button>
+        )}
+        <Button
+          as={Link}
+          to={status === 'paid' || processing ? '/' : '/carrinho'}
+        >
+          {status === 'paid' || processing
+            ? 'Voltar para a loja'
+            : 'Voltar ao carrinho'}
         </Button>
-      )}
-      <Button
-        as={Link}
-        to={status === 'paid' || processing ? '/' : '/carrinho'}
-      >
-        {status === 'paid' || processing
-          ? 'Voltar para a loja'
-          : 'Voltar ao carrinho'}
-      </Button>
-    </Card>
+      </Card>
+    </Page>
   );
 }

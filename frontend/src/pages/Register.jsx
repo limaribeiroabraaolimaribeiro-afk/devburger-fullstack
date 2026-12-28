@@ -58,12 +58,14 @@ export function Register() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <Field
           label="Nome"
+          placeholder="Digite seu nome completo"
           autoComplete="name"
           error={errors.name}
           {...register('name')}
         />
         <Field
           label="E-mail"
+          placeholder="Digite seu e-mail"
           type="email"
           autoComplete="email"
           error={errors.email}
@@ -71,6 +73,7 @@ export function Register() {
         />
         <Field
           label="Senha"
+          placeholder="Crie sua senha"
           type="password"
           autoComplete="new-password"
           error={errors.password}
@@ -78,6 +81,7 @@ export function Register() {
         />
         <Field
           label="Confirmar senha"
+          placeholder="Confirme sua senha"
           type="password"
           autoComplete="new-password"
           error={errors.confirmPassword}

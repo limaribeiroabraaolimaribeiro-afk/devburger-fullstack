@@ -21,8 +21,20 @@ export const FieldBox = styled.div`
     color: ${({ theme }) => theme.colors.black};
     font-size: 16px;
 
+    &::placeholder {
+      color: #686868;
+      opacity: 1;
+    }
+
     &[aria-invalid='true'] {
       border-color: #ff6b6b;
+    }
+  }
+
+  ${({ theme }) => theme.mobile} {
+    label {
+      margin-bottom: 4px;
+      font-size: 14px;
     }
   }
 `;
@@ -32,6 +44,11 @@ export const FieldError = styled.p`
   color: #ff8a8a;
   font-size: 13px;
   line-height: 22px;
+
+  ${({ theme }) => theme.mobile} {
+    min-height: 12px;
+    line-height: 18px;
+  }
 `;
 
 /** Input ligado ao React Hook Form, com rótulo e erro acessíveis. */

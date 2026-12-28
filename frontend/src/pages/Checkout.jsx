@@ -17,8 +17,9 @@ import { formatCents } from '../utils/money.js';
 
 const Page = styled.div`
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
+  min-height: 70dvh;
+  flex: 1;
+  background: #fff;
   padding: 36px 16px 56px;
 `;
 
@@ -27,7 +28,8 @@ const Columns = styled.div`
   grid-template-columns: minmax(0, 1fr) 320px;
   align-items: start;
   gap: 32px;
-  margin-top: 28px;
+  max-width: 1000px;
+  margin: 28px auto 0;
 
   @media (max-width: 860px) {
     grid-template-columns: minmax(0, 1fr);

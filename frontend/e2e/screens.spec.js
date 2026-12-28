@@ -46,8 +46,18 @@ for (const { name, viewport } of sizes) {
 
       await mockStripe(page);
       await page.goto('/login');
+      await expect(page.getByPlaceholder('Digite seu e-mail')).toBeVisible();
+      await expect(page.getByPlaceholder('Digite sua senha')).toBeVisible();
       await shot('01-login');
       await page.goto('/cadastro');
+      for (const hint of [
+        'Digite seu nome completo',
+        'Digite seu e-mail',
+        'Crie sua senha',
+        'Confirme sua senha',
+      ]) {
+        await expect(page.getByPlaceholder(hint)).toBeVisible();
+      }
       await shot('02-cadastro');
       await login(page, await createCustomer(request, 'Maria'));
       await page.goto('/');

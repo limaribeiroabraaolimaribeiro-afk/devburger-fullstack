@@ -6,10 +6,11 @@ import { ProductCard } from '../components/ProductCard.jsx';
 import { Patterned } from '../components/Section.jsx';
 import { ShopCarousel } from '../components/ShopCarousel.jsx';
 import { useFetch } from '../services/useFetch.js';
+import { orderCategories } from '../utils/categories.js';
 
 const CategoryLink = styled(Link)`
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   width: 100%;
   height: 240px;
   padding: 24px 14px;
@@ -46,7 +47,7 @@ export function Home() {
           {(items) => (
             <ShopCarousel
               title="Categorias"
-              items={items}
+              items={orderCategories(items)}
               renderItem={({ id, name, url }) => (
                 <CategoryLink
                   key={id}

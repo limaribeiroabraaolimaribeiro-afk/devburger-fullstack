@@ -1,3 +1,4 @@
+import { orderCategories } from '../src/utils/categories.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { cartCount, cartReducer, cartSubtotal } from '../src/utils/cart.js';
 import { centsToInput, formatCents, parseToCents } from '../src/utils/money.js';
@@ -109,5 +110,26 @@ describe('validação do produto', () => {
       { type: 'image/png', size: 6e6 },
     ])
       expect(await errors({ ...valid, file: [file] })).toEqual(['file']);
+  });
+});
+
+describe('ordem visual das categorias', () => {
+  it('segue a referência e mantém as categorias desconhecidas no final sem alterar a lista original', () => {
+    const items = [
+      { name: 'Hambúrgueres' },
+      { name: 'Bebidas' },
+      { name: 'Entradas' },
+      { name: 'Outros' },
+      { name: 'Sobremesas' },
+    ];
+    expect(orderCategories(items).map(({ name }) => name)).toEqual([
+      'Entradas',
+      'Hambúrgueres',
+      'Bebidas',
+      'Sobremesas',
+      'Outros',
+    ]);
+    expect(items[0].name).toBe('Hambúrgueres');
+    expect(orderCategories()).toEqual([]);
   });
 });

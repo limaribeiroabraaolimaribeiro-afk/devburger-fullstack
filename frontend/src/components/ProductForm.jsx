@@ -114,7 +114,12 @@ export function ProductForm({ product, categories, submitLabel, onSubmit }) {
 
   return (
     <Form onSubmit={handleSubmit(submit)} noValidate>
-      <Field label="Nome" error={errors.name} {...register('name')} />
+      <Field
+        label="Nome"
+        placeholder="Ex.: X-Bacon"
+        error={errors.name}
+        {...register('name')}
+      />
       <Field
         label="Preço (R$)"
         inputMode="decimal"

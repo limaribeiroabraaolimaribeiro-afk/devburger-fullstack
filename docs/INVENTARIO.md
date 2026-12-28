@@ -60,3 +60,25 @@ No Figma o botão do carrinho diz "Continuar" e o cabeçalho, "Pedidos". Foi seg
 - Webhook do Stripe e limite de tentativas de login.
 - Atualização automática enquanto o pagamento está em processamento.
 - Coluna Categoria na lista de produtos (pedida no enunciado) e testes automatizados.
+
+## Segunda revisão visual
+
+Referências comparadas: cinco quadros capturados das aulas (login, cadastro, home, carrinho no Figma e carrinho na aplicação) e dez capturas de uma implementação pública de aluno. Os estados do Stripe e da administração foram exercitados em ambiente isolado, com dados fictícios, sem pedidos reais ou pagamentos.
+
+| Tela | Revisão desta entrega |
+| --- | --- |
+| Login | Proporção 60/40, campos com exemplos, tipografia e identidade preservadas. |
+| Cadastro | Quatro placeholders, confirmação de senha e formulário compacto no celular. |
+| Home | Categorias na ordem Entradas, Hambúrgueres, Bebidas, Sobremesas; texto centralizado verticalmente nas fotos. |
+| Cardápio | Mesma ordem das categorias; título do banner em caixa alta, mantendo o texto acessível. |
+| Carrinho | Conferência da faixa de concreto, título, tabela, quantidades, resumo e link de retorno. |
+| Pagamento | Fundo branco conforme referência; resumo do pedido e integração Stripe preservados. |
+| Confirmação | Cartão centralizado em fundo branco, sem alterar a confirmação de pagamento pela API. |
+| Pedidos (admin) | Conferência das abas, tabela, situações, expansão e miniaturas. |
+| Produtos (admin) | Conferência da lista, categorias, preços, fotos e edição. |
+| Novo produto | Exemplo no nome, preço, upload, categoria e oferta. |
+| Editar produto | Formulário compartilhado, com os valores do produto e prévia preservados. |
+
+A revisão é orientada pelas referências disponíveis, não uma homologação pixel a pixel do Figma. Os placeholders foram adicionados a pedido do usuário; o formulário de pagamento oficial depende da chave de teste Stripe, e as proporções e estilos exatos do UI-kit ainda não foram disponibilizados.
+
+Validação local desta revisão: 23 testes unitários, lint e build aprovados; 33 verificações de tela em Chromium (11 rotas × 1440×900, 768×900 e 360×640), com API/Stripe simulados e catálogo fictício, sem imagens quebradas ou overflow horizontal do documento. Tabelas administrativas mantêm rolagem interna no celular.

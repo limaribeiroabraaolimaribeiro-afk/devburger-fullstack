@@ -5,7 +5,7 @@ import logo from '../assets/logo.webp';
 
 const Page = styled.main`
   display: grid;
-  grid-template-columns: 56% 44%;
+  grid-template-columns: 60% 40%;
   min-height: 100dvh;
   color: ${({ theme }) => theme.colors.white};
   background: ${({ theme }) => theme.colors.black};
@@ -27,10 +27,10 @@ const Brand = styled.div`
   }
 
   ${({ theme }) => theme.mobile} {
-    padding: 14px;
+    padding: 10px;
 
     img {
-      width: 128px;
+      width: 108px;
     }
   }
 `;
@@ -43,7 +43,7 @@ const Panel = styled.section`
 
   ${({ theme }) => theme.mobile} {
     place-items: start center;
-    padding: 20px 24px;
+    padding: 16px 24px;
   }
 `;
 
@@ -53,7 +53,7 @@ const Content = styled.div`
   align-items: center;
   gap: 18px;
   width: 100%;
-  max-width: 390px;
+  max-width: 360px;
 
   h1 {
     font-family: ${({ theme }) => theme.fonts.title};
@@ -73,6 +73,10 @@ const Content = styled.div`
 
   form button {
     margin-top: 8px;
+  }
+
+  ${({ theme }) => theme.mobile} {
+    gap: 12px;
   }
 
   p a {
