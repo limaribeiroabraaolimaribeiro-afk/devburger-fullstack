@@ -69,7 +69,7 @@ export async function createOrder(user, requested) {
       {
         amount: order.total,
         currency: CURRENCY,
-        payment_method_types: ['card'],
+        // Os métodos são definidos no Dashboard do Stripe (API dinâmica).
         metadata: { orderId: String(order._id) },
       },
       { idempotencyKey: `order-${order._id}` },

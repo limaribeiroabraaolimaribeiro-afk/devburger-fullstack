@@ -33,6 +33,12 @@ export function createFakeStripe(port = 12111) {
       const key = request.headers['idempotency-key'];
       if (key && byKey.has(key)) return reply(200, byKey.get(key));
       const form = new URLSearchParams(body);
+      // Reproduz o contrato da API atual: parâmetros estáticos são rejeitados.
+      if (
+        [...form.keys()].some((name) => name.startsWith('payment_method_types'))
+      ) {
+        return reply(400, { error: { type: 'invalid_request_error' } });
+      }
       const id = `pi_fake${intents.size + 1}`;
       const intent = {
         id,
