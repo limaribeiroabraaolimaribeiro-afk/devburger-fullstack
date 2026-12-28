@@ -11,9 +11,9 @@ const CategoryLink = styled(Link)`
   display: flex;
   align-items: flex-end;
   width: 100%;
-  height: 260px;
+  height: 240px;
   padding: 24px 14px;
-  border-radius: 20px;
+  border-radius: 12px;
   background: ${({ theme }) => theme.colors.gray}
     url('${({ $image }) => $image}') center / cover;
 
@@ -24,6 +24,11 @@ const CategoryLink = styled(Link)`
     background: rgb(0 0 0 / 65%);
     font-size: 20px;
     font-weight: 500;
+  }
+
+  ${({ theme }) => theme.mobile} {
+    height: 210px;
+    padding: 16px 12px;
   }
 `;
 

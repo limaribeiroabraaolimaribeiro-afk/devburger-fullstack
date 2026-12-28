@@ -5,7 +5,7 @@ import logo from '../assets/logo.webp';
 
 const Page = styled.main`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 56% 44%;
   min-height: 100dvh;
   color: ${({ theme }) => theme.colors.white};
   background: ${({ theme }) => theme.colors.black};
@@ -23,7 +23,7 @@ const Brand = styled.div`
   background: url(${hero}) center / cover;
 
   img {
-    width: min(64%, 460px);
+    width: min(86%, 550px);
   }
 
   ${({ theme }) => theme.mobile} {
@@ -39,7 +39,7 @@ const Panel = styled.section`
   display: grid;
   place-items: center;
   padding: 32px 24px;
-  background: url(${background}) center / 420px;
+  background: url(${background}) center / 220px;
 
   ${({ theme }) => theme.mobile} {
     place-items: start center;
@@ -53,7 +53,7 @@ const Content = styled.div`
   align-items: center;
   gap: 18px;
   width: 100%;
-  max-width: 400px;
+  max-width: 390px;
 
   h1 {
     font-family: ${({ theme }) => theme.fonts.title};

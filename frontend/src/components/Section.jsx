@@ -3,7 +3,9 @@ import pattern from '../assets/pattern-light.webp';
 
 export const Patterned = styled.div`
   flex: 1;
-  background: #f7f7f7 url(${pattern}) top center / 420px repeat;
+  background:
+    linear-gradient(rgb(255 255 255 / 55%), rgb(255 255 255 / 55%)),
+    #f7f7f7 url(${pattern}) top center / 200px repeat;
 `;
 
 export const SectionTitle = styled.h2`

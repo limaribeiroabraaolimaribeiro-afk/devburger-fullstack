@@ -1,5 +1,8 @@
 import styled from 'styled-components';
 import hero from '../assets/hero.webp';
+import heroMobile from '../assets/hero-mobile.webp';
+import menu from '../assets/menu-hero.webp';
+import menuMobile from '../assets/menu-hero-mobile.webp';
 
 export const Banner = styled.section`
   display: flex;
@@ -9,15 +12,15 @@ export const Banner = styled.section`
   padding: 32px max(24px, calc((100vw - 1280px) / 2));
   color: ${({ theme }) => theme.colors.white};
   background:
-    linear-gradient(270deg, rgb(20 20 20 / 65%), transparent 60%),
-    url(${hero}) 25% center / cover #1e1e1e;
+    linear-gradient(270deg, rgb(12 12 12 / 45%), transparent 58%),
+    url(${({ $tall }) => ($tall ? hero : menu)}) center / cover #141212;
 
   h1 {
-    max-width: 520px;
+    max-width: 480px;
     font-family: ${({ theme }) => theme.fonts.title};
     font-size: clamp(48px, 7vw, 88px);
     font-weight: 400;
-    line-height: 1;
+    line-height: 0.95;
   }
 
   p {
@@ -28,9 +31,24 @@ export const Banner = styled.section`
   ${({ theme }) => theme.mobile} {
     align-items: flex-start;
     justify-content: flex-start;
-    min-height: 260px;
+    min-height: ${({ $tall }) => ($tall ? '260px' : '270px')};
+    padding: 24px 18px;
     background:
-      linear-gradient(rgb(20 20 20 / 75%), transparent 75%),
-      url(${hero}) 25% center / cover #1e1e1e;
+      linear-gradient(180deg, rgb(12 12 12 / 42%), transparent 70%),
+      url(${({ $tall }) => ($tall ? heroMobile : menuMobile)}) center / cover
+        #141212;
+
+    h1 {
+      max-width: ${({ $tall }) => ($tall ? '100%' : '59%')};
+      font-size: ${({ $tall }) => ($tall ? 'clamp(44px, 9vw, 56px)' : 'clamp(36px, 8vw, 52px)')};
+      text-shadow: 0 2px 6px rgb(0 0 0 / 65%);
+    }
+
+    p {
+      max-width: 47%;
+      margin-top: 8px;
+      font-size: 12px;
+      text-shadow: 0 1px 4px #000;
+    }
   }
 `;

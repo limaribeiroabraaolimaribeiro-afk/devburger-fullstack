@@ -87,4 +87,4 @@ Os testes usam bancos próprios (`devburger_test_*` e `devburger_e2e`) e não to
 
 ## Créditos
 
-Projeto didático, nome e identidade: DevClub. As ilustrações deste repositório são provisórias e foram desenhadas para ele. As telas foram comparadas com quadros das aulas e com as capturas públicas de [MVSDias/devburger-interface](https://github.com/MVSDias/devburger-interface); nenhum código ou arquivo de lá foi copiado. O desenvolvimento teve auxílio de IA (Claude Code). Fontes Road Rage, Poppins e Lobster (logotipo): licença OFL.
+Projeto didático, nome e identidade: DevClub. As fotografias ilustrativas deste repositório foram produzidas para este projeto e substituem as artes provisórias, sem copiar os arquivos do Figma. As telas foram comparadas com quadros das aulas e com as capturas públicas de [MVSDias/devburger-interface](https://github.com/MVSDias/devburger-interface); nenhum código ou arquivo de lá foi copiado. O desenvolvimento teve auxílio de IA (Claude Code). Fontes Road Rage, Poppins e Lobster (logotipo): licença OFL.

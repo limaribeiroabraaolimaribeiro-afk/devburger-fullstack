@@ -42,7 +42,7 @@ No Figma o botão do carrinho diz "Continuar" e o cabeçalho, "Pedidos". Foi seg
 
 ## Falta conferir no Figma
 
-- [ ] Logotipo, foto do banner, padrão de fundo e fotos dos produtos. **Os atuais são ilustrações provisórias** em `frontend/src/assets` e `backend/src/database/seed-images`; para trocar, mantenha os nomes dos arquivos.
+- [ ] Logotipo, foto do banner, padrão de fundo e fotos dos produtos. Arte atual: 24 imagens originais regeneradas (18 de catálogo, 6 de interface), seguindo os quadros das aulas e a referência de layout. A equivalência exata com o Figma continua não verificada. Os arquivos estão versionados em `frontend/src/assets` e `backend/src/database/seed-images` para persistir em novos deploys.
 - [ ] Cores exatas (`frontend/src/styles/theme.js`). O roxo `#9758a6` veio das capturas públicas; nos vídeos ele aparece como `#8b4c9b`, possivelmente pela compressão; verde, laranja e vermelho foram escurecidos para dar contraste de leitura.
 - [ ] Tamanhos, espaçamentos e raios.
 - [ ] Fontes das telas que não aparecem nos quadros.
